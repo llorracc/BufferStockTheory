@@ -1,0 +1,212 @@
+1 Appendix for ‘Aggregate Invariant Relationships’
+1.1 Apparent Balanced Growth in c̄ and cov(c, p)
+Section 4.2 demonstrates some propositions under the assumption that, when an economy satisfies the GIC, there will be constant growth factors Ωc̄ and Ωcov respectively for
+c̄ (the average value of the consumption ratio) and cov(c, p). In the case of a Szeidlinvariant economy, the main text shows that these are Ωc̄ = 1 and Ωcov = G. If the
+economy is Harmenberg- but not Szeidl-invariant, no proof is offered that these growth
+factors will be constant.
+
+1.2 log c and log (cov(c, p)) Grow Linearly
+Figures 1 and 2 plot the results of simulations of an economy that satisfies
+Harmenberg- but not Szeidl-invariance with a population of 4 million agents over
+the last 1000 periods (of a 2000 period simulation).1 The first figure shows that
+log c̄ increases apparently linearly. The second figure shows that log(− cov(c, p))
+also increases apparently linearly. (These results are produced by the notebook
+ApndxBalancedGrowthcNrmAndCov.ipynb).
+
+1
+
+For an exposition of our implementation of Harmenberg’s method, see this supplemental appendix.
+
+log of cNrm_avg
+5.5
+5.0
+4.5
+4.0
+3.5
+3.0
+0
+
+200
+
+400
+
+600
+
+800
+
+1000
+
+Figure 1 Appendix: log c Appears to Grow Linearly
+
+log of (negative of) covariance between cNrm and pLvl
+45
+40
+35
+30
+25
+0
+
+200
+
+400
+
+600
+
+800
+
+1000
+
+Figure 2 Appendix: log (− cov(c, p)) Appears to Grow Linearly
+(See (2))
+
+2
+
+Table 1 Model Characteristics Calculated from Parameters
+Approximate
+Calculated
+Description
+
+Symbol and Formula
+
+Finite Human Wealth Factor
+
+−1
+
+R̃
+
+≡
+
+G/R
+
+PF Value of Autarky Factor
+
+ℶ
+
+≡
+
+βG1−ϱ
+−1
+
+Value
+0.990
+0.932
+
+−1
+
+Growth Compensated Permanent Shock
+
+M−1 [ψ]
+
+≡
+
+(E[ψ ])
+
+Uncertainty-Adjusted Growth
+
+G
+
+≡
+
+GM−1 [ψ]
+1−ϱ
+
+0.990
+1.020
+
+1/(1−ϱ)
+
+Utility Compensated Permanent Shock
+
+M1−ϱ [ψ]
+
+≡
+
+(E[ψ
+
+])
+
+0.990
+
+Utility Compensated Growth
+
+Gu
+
+≡
+
+GM1−ϱ [ψ]
+
+1.020
+
+Þ
+
+≡
+
+(Rβ)
+
+1/ϱ
+
+0.999
+
+ÞR
+
+≡
+
+Þ/R
+
+0.961
+
+ÞG
+
+≡
+
+Þ/G
+
+0.970
+
+≡
+
+Þ/G
+
+Absolute Patience Factor
+Return Patience Factor
+Growth Patience Factor
+Modified Growth Patience Factor
+
+−1
+
+ÞG E[ψ ]
+
+Value of Autarky Factor
+
+ℶ
+
+Weak Return Impatience Factor
+
+1/ϱ
+
+℘
+
+3
+
+≡
+Þ
+
+≡
+
+βG
+
+1−ϱ
+
+0.980
+1−ϱ
+
+M1−ϱ [ψ]
+
+0.941
+
+1/ϱ
+
+0.071
+
+(℘βR)
+

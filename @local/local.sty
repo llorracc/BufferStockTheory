@@ -1,0 +1,100 @@
+% @local/<texname>.sty (in this paper @local/BufferStockTheory.sty) is the
+% canonical home for ALL paper-specific LaTeX configuration: typography
+% helpers, theorem environments, body-text vocabulary, and packages.
+% The paper's own math notation is in @local/local-notation.sty, which this
+% file loads at its end. Material that is part of shared infrastructure
+% (e.g. econark-shortcuts.sty in @resources/) does NOT live here.
+%
+% New macros for this paper should be added to this file (text) or to
+% local-notation.sty (math), not inline in body .tex files. The pre-commit
+% hook (tools/git-hooks/lint-no-inline-defs.sh) enforces this for the
+% published body files. The web build (tools/build-myst/tex2myst.py) reads
+% the text macros below from here; it stops on one it does not know.
+
+% \BSTcondref{label}{name}: the name of a condition or factor, linked to its
+% definition (the \hypertarget `label'). The condition macros in
+% local-notation.sty (\RIC, \GICRaw, ...) are written with it, and the web
+% build writes each name as a link in the text and as its name in the math.
+\providecommand{\BSTcondref}[2]{\hyperlink{#1}{\textrm{#2}}}
+
+% ============================================================
+% --- BEGIN typography helpers (was bst-macros.sty / typography group) ---
+% ============================================================
+
+% \statement{<name>}: an italic part-name introducer used by proofs and
+% case analyses (e.g. "Step 1", "Claim", "Case A").
+\newcommand{\statement}[1]{%
+  \vspace{1em}  % Add some vertical space before the part
+  \textit{#1}   % Make the part name bold (e.g., "Step 1", "Claim", "Case A")
+  \enspace      % Add a little horizontal space
+  \ignorespaces % Ignore spaces at the beginning of the text
+}
+
+% --- END typography helpers ---
+
+% ============================================================
+% --- BEGIN body-text vocabulary ---
+% ============================================================
+
+% English name of the growth patience factor (TheoreticalFoundations).
+\providecommand{\GPFacRawName}{growth patience factor}
+
+% --- END body-text vocabulary ---
+
+% ============================================================
+% --- BEGIN custom theorem environments (was bst-theorems.sty) ---
+% ============================================================
+
+% Independent counters so each Assumption family numbers separately.
+\newcounter{assumptionL}  % assumptions for limiting proofs
+\newcounter{assumptionS}  % assumptions for stability proofs
+\newcounter{assumptionI}  % assumptions for income process
+
+\newtheorem{assumL}[assumptionL]{Assumption}
+\newtheorem{assumS}[assumptionS]{Assumption}
+\newtheorem{assumI}[assumptionI]{Assumption}
+
+% Adjust the representation of each counter so the printed label is
+% L.<n>, S.<n>, I.<n> (rather than the bare arabic value).
+\renewcommand{\theassumptionL}{L.\arabic{assumptionL}}
+\renewcommand{\theassumptionS}{S.\arabic{assumptionS}}
+\renewcommand{\theassumptionI}{I.\arabic{assumptionI}}
+
+% --- END custom theorem environments ---
+
+% ============================================================
+% --- BEGIN original BufferStockTheory.sty content (unchanged from pre-fold) ---
+% ============================================================
+
+% Define a few objects that are unique to the BST paper
+%\usepackage{owner} % Owned by llorracc (draft) or econ-ark (published) ?
+\usepackage{pdfsuppressruntime}
+\usepackage{ulem}
+\usepackage{multirow}
+%\usepackage{econark-titlepage}
+% \onlyinsubfile and \notinsubfile come from econark-ifsubfile.sty, which decides whether this is a subfile
+% compiled on its own (2026-11-25: this file no longer redefines them, which had forced subfile behavior on
+% the full build).
+
+% Create links to explanations in text
+\newcommand{\BSTpaperLink}{https://\owner.github.io/BufferStockTheory/BufferStockTheory3.html} % Frame 3
+
+% Control whether subsection is displayed at top of page of PDF
+\newboolean{showPageHead}
+\setboolean{showPageHead}{true}
+
+% Declare registers for manipulation of tables (to fit page)
+\newsavebox{\TblBox}
+\newlength{\TblShrunk}
+\newsavebox{\TblShrunkBox}
+\usepackage{footmisc,datetime2,refcount,xr-hyper,hhline,rotating,subfigure,makecell}
+%\usepackage{datetime2,refcount,xr-hyper,hhline,rotating,subfigure,makecell}\usepackage[norule]{footmisc}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+% --- END original BufferStockTheory.sty content ---
+
+% The paper's own math notation: from @local/ when compiled from the repo root or a
+% subdirectory with an @local link, from the search path otherwise (local-tikz.sty).
+\IfFileExists{@local/local-notation.sty}{\RequirePackage{@local/local-notation}}{\RequirePackage{local-notation}}

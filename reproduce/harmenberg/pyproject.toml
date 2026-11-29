@@ -1,0 +1,20 @@
+# The Python environment for HARK's test of Harmenberg's method, which reproduce/computed.sh runs.
+#
+# The test runs against HARK 95494d87 (2021-10-08), as Code/Python/requirements_Harmenberg.txt asked
+# from 2021, not against the paper's own HARK (77ed3fbb, in ../../pyproject.toml): there the same test
+# fails, getting 92.85 for the ratio it expects to be 8.542694099741672. uv.lock here pins that HARK
+# and its dependencies. reproduce/reproduce_environment_comp_uv.sh builds the environment.
+
+[project]
+name = "bufferstocktheory-harmenberg-test"
+version = "1.0.0"
+description = "The environment for HARK's test of Harmenberg's method"
+requires-python = ">=3.9,<3.10"
+dependencies = [
+    "econ-ark @ git+https://github.com/econ-ark/HARK.git@95494d87c41540fd505a3576717addd70a8cefd9",
+    "pytest",
+]
+
+[tool.uv]
+# Install the dependencies only; there is no package to build.
+package = false

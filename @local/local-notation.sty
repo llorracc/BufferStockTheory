@@ -1,0 +1,100 @@
+% @local/local-notation.sty: the paper's own math notation. Everything shared comes from the
+% notation registry in @resources (econark-shortcuts.sty); this file holds only what the registry
+% lacks, and the paper's overrides of it. local.sty loads it.
+%
+% The web build (tools/build-myst/tex2myst.py) copies every definition here into the MyST
+% configuration's math macros, beside the registry's econark-math.yml, so the web prints what the
+% PDF prints. That is why this file keeps three rules:
+%   - one definition per macro: \newcommand for a name of the paper's own, \renewcommand for an
+%     override of a registry symbol, never \providecommand (which would let the registry win in
+%     LaTeX but not on the web);
+%   - only LaTeX that KaTeX also reads (no \ensuremath, \ifthenelse, \hyperlink...); the one
+%     exception is \BSTcondref, which the web build reads as the condition's name;
+%   - nothing else: text macros, theorem environments and packages stay in local.sty.
+% The web build stops on a definition it can't copy.
+
+% Overrides of the registry's symbols ------------------------------------------------------------
+% (2026-11-25: \mBalLvl, \cNrmAvg and \tranShkAllMax went too; the paper writes the registry's
+% \mBalLvl, \avg{\cNrm} and \Max{\tranShkAll}.)
+%% CDC-to-AS: With great regret I will accept that the profession has settled on $\gamma$
+%% this is an error in taste and decency
+%% because $\rho$ is the Greek R and satisfying choice for Relative Risk aveRsion
+% Commented out 2026-11-25 (Chris): the paper now prints the registry's \varrho for \CRRA.
+% \renewcommand{\CRRA}{\gamma}
+\renewcommand{\APFacDefn}{\BSTcondref{APFacDefn}{APF}}  % as the registry's, but with the other names
+
+% Names of conditions and factors, each linked to its definition (\BSTcondref, in local.sty) ------
+% Suffix of Defn indicates reference to text name and source doc definition
+\newcommand{\AIC}{\BSTcondref{AIC}{AIC}}
+\newcommand{\FHWC}{\BSTcondref{FHWC}{FHWC}}
+\newcommand{\FHWFacDefn}{\BSTcondref{FHWFacDefn}{FHWF}}
+\newcommand{\FVAC}{\BSTcondref{FVAC}{FVAC}}
+\newcommand{\GICHarm}{\BSTcondref{GICHarm}{GIC-Harm}}
+\newcommand{\GICMod}{\BSTcondref{GICMod}{GIC-Mod}}
+\newcommand{\GICRaw}{\BSTcondref{GICRaw}{GIC}}
+\newcommand{\GICSdl}{\BSTcondref{GICSdl}{GIC-Szeidl}}
+\newcommand{\GPFacModDefn}{\BSTcondref{GPFacModDefn}{GPF-Mod}}
+\newcommand{\GPFacRawDefn}{\BSTcondref{GPFacRawDefn}{GPF}}
+\newcommand{\PFFVAC}{\BSTcondref{PFFVAC}{PFFVAC}}
+\newcommand{\PFFVAFacDefn}{\BSTcondref{PFVAFacDefn}{PF-VAF}}
+\newcommand{\PFVAFacDefn}{\BSTcondref{PFVAFacDefn}{PF-VAF}}
+\newcommand{\RIC}{\BSTcondref{RIC}{RIC}}
+\newcommand{\RPFacDefn}{\BSTcondref{RPFacDefn}{RPF}}
+\newcommand{\VAFacDefn}{\BSTcondref{VAFacDefn}{VAF}}
+\newcommand{\WRIC}{\BSTcondref{WRIC}{WRIC}}
+\newcommand{\WRPFacDefn}{\BSTcondref{WRPFacDefn}{WRPF}}
+
+% Patience and growth -----------------------------------------------------------------------------
+\newcommand{\APFacRaw}{(\Rfree\DiscFac)^{1/\CRRA}}     % absolute patience factor, written out
+\newcommand{\DiscGro}{\DiscFac\PermGroFac^{1-\CRRA}}   % for the PF-FVAC
+% Utility-CE-based adjusted permanent income growth factor.
+% \PermGroFacAdj  := \PermGroFac * (E[\permShk^{-1}])^{-1}    (harmonic-mean-based; used in return-factor algebra)
+% \PermGroFacAdjU := \PermGroFac * \uInvEuPermShk             (CRRA-CE-based; appears in utility computations)
+% These coincide only at \CRRA = 2, where \uInvEuPermShk happens to equal
+% (E[\permShk^{-1}])^{-1}; for any other \CRRA they are distinct objects.
+\newcommand{\PermGroFacAdjU}{\PermGroFacAdj_{u}}
+\newcommand{\GroFac}{\Omega}      % generic growth factor
+\newcommand{\GroRte}{\omega}      % generic growth rate
+\newcommand{\BalGroFac}{\check}   % balanced growth factor
+\newcommand{\ABalLvl}{\BalGroFac{\ALvl}}  % m where mLvl grows by PermGroFac
+\newcommand{\MBalLvl}{\BalGroFac{\MNrm}}  % m where MLvl grows by PermGroFac
+% The target of log m (the third stable point; footnote in IndividualBufferStockStability): the
+% registry's target hat over the registry's \lmNrm, wide so that it covers both symbols.
+\newcommand{\lmTrgNrm}{\widehat{\lmNrm}}
+
+% Consumption, saving and the MPC -------------------------------------------------------------------
+\newcommand{\MPCminInf}{\underline{\nu}}
+\newcommand{\MPCmaxInf}{\overline{\nu}}
+\newcommand{\AMPS}{\avg{\aFunc}^{\prime}}          % average MPS
+\newcommand{\AMPSP}{{\avg{\aFunc}^{\prime\prime}}} % average MPS prime
+
+% Contraction mappings and bounds ---------------------------------------------------------------------
+\newcommand{\BoydT}{\mathsf{T}}    % contraction mapping operator
+\newcommand{\Shrinker}{\alpha}     % contraction mapping shrinker
+\newcommand{\boundFunc}{\digamma}  % bounding function
+\newcommand{\difFunc}{\pmb{\zeta}} % difference function in two stability proofs (ApndxMTargetIsStable)
+
+% Harmenberg's method ---------------------------------------------------------------------------------
+\newcommand{\Nvrnt}{F}           % invariant CDF
+\newcommand{\nvrnt}{f}           % invariant PDF
+% Harmenberg's permanent-income-weighted measure and what is computed under it: a superscript H
+% (Chris, 2026-11-25), since the registry gives the tilde to random variables (\Rnd) everywhere.
+\newcommand{\Harm}[1]{{#1}^{\mathrm{H}}}
+\newcommand{\HarmWide}[1]{{#1}^{\mathrm{H}}}
+\newcommand{\pHarm}{p}           % probability density of permanent income
+
+% The appendix `Positive Minimum Income' (Appendices/ApndxPositiveMinimumIncome.tex) ----------------
+% The registry's \pWorst, \hNrmPes, \mNrmEx and \mNrmMin, from econark-notation.sty (loaded by the
+% master since 2026-11-25), and these objects absent from it:
+\newcommand{\nbl}[1]{\ddot{#1}}                           % measured from the natural borrowing limit (the registry's `excess' accent)
+\newcommand{\IncEmpMin}{\underline{\xi}_{\mathrm{e}}}     % lowest income outside the unemployment event
+\newcommand{\permShkNextMin}{\permShkIndMin_{+}}          % lowest value of the permanent shock above its minimum
+\newcommand{\pZeroPerm}{\pZero_{\permShk}}                % probability that the permanent shock is at its minimum
+\newcommand{\tranShkNbl}{\nbl{\tranShkAll}}               % income in excess of what the natural borrowing limit requires
+\newcommand{\tranShkNblMin}{\Min{\nbl{\tranShkAll}}}      % a lower bound on it outside the worst event
+\newcommand{\tranShkNblMax}{\Max{\nbl{\tranShkAll}}}      % its highest value
+\newcommand{\zetaNbl}{\nbl{\zeta}}                        % constant in the bounding function
+\newcommand{\TMapNbl}{\nbl{\TMap}}                        % Bellman operator in excess resources
+
+% A marker with no print of its own (\usual{X} prints X)
+\newcommand{\usual}{}
